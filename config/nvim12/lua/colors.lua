@@ -89,7 +89,6 @@ vim.api.nvim_set_hl(0, "StatusLineDimmed", { bg = "#141413", fg = "#636C7C" })
 vim.api.nvim_set_hl(0, "DiffAdd", { bg = "#0f3812" })
 vim.api.nvim_set_hl(0, "DiffDelete", { fg = "#962623" })
 vim.api.nvim_set_hl(0, "DiffChange", { bg = "#25343c" })
--- Diffview maps DiffText/DiffTextAdd to these per window (hook in plugins.lua)
 vim.api.nvim_set_hl(0, "DiffTextBefore", { bg = "#603333" })
 vim.api.nvim_set_hl(0, "DiffTextAfter", { bg = "#1d602b" })
 

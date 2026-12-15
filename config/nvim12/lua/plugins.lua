@@ -9,22 +9,24 @@ end
 -- Treesitter
 vim.pack.add({ ghv("nvim-treesitter/nvim-treesitter", "4916d6592ede8c07973490d9322f187e07dfefac") })
 
--- Git diff view
-vim.pack.add({ ghv("sindrets/diffview.nvim", "4516612fe98ff56ae0415a259ff6361a89419b0a") })
-require("diffview").setup({
-    hooks = {
-        -- Neovim underlines the cursor line on diff lines when CursorLine has no fg.
-        -- Highlight only the line number in diff windows to avoid that.
-        diff_buf_win_enter = function(_, _, ctx)
-            vim.opt_local.cursorlineopt = "number"
-            -- Changed text: red in the left (before) window, green in the right (after) window.
-            -- Merge layouts (3-4 windows) keep the default DiffText.
-            local hl = ({ a = "DiffTextBefore", b = "DiffTextAfter" })[ctx.symbol]
-            if hl and ctx.layout_name:match("^diff2") then
-                vim.opt_local.winhighlight:append({ DiffText = hl, DiffTextAdd = hl })
-            end
-        end,
-    },
+-- Code diff
+vim.pack.add({ ghv("esmuellert/codediff.nvim", "5e9cbc13c5b542813a43217cb2d8d4cd30854899") })
+require("codediff").setup({
+    keymaps = {
+        view = {
+            quit = "q",                      -- Close diff tab
+            toggle_explorer = "<leader>ugb", -- Toggle explorer visibility (explorer mode only)
+            focus_explorer = "<leader>e",    -- Focus explorer panel (explorer mode only)
+            next_file = "<leader>nf",        -- Next file in explorer/history mode
+            prev_file = "<leader>nF",        -- Previous file in explorer/history mode
+            diff_get = "do",                 -- Get change from other buffer (like vimdiff)
+            diff_put = "dp",                 -- Put change to other buffer (like vimdiff)
+            hunk_textobject = "ih",          -- Textobject for hunk (vih to select, yih to yank, etc.)
+            align_move = "gm",               -- Temporarily align moved code blocks across panes
+            toggle_layout = "<leader>ugt",   -- Toggle between side-by-side and inline layout
+            toggle_compact = "<leader>ugc",  -- Toggle compact mode (fold unchanged regions)
+        }
+    }
 })
 
 -- Fzf pickers
@@ -33,14 +35,11 @@ vim.pack.add({ ghv("ibhagwan/fzf-lua", "97376e364f51f1b5ae3efaa3eb2e929430ca8419
 -- WhichKey keymap help
 vim.pack.add({ ghv("folke/which-key.nvim", "3aab2147e74890957785941f0c1ad87d0a44c15a") })
 
--- Dropbar breadcrumbs
-vim.pack.add({ ghv("Bekaboo/dropbar.nvim", "f0a42bd92aa647e44221397723453403f5e20f16") })
-
 -- Custom marks commands
 require("plugins/marks")
 
 -- Icons
-vim.pack.add({ ghv("nvim-tree/nvim-web-devicons", "2795c26c916bb3c57dde308b82be51971fa92747") })
+vim.pack.add({ ghv("nvim-tree/nvim-web-devicons", "changed line") })
 
 -- Git gutter signs, statusline blame
 vim.pack.add({ ghv("lewis6991/gitsigns.nvim", "dd3f588bacbeb041be6facf1742e42097f62165d") })
@@ -228,3 +227,7 @@ require("todo-comments").setup()
 -- Easy align
 vim.pack.add({ ghv("junegunn/vim-easy-align", "9815a55dbcd817784458df7a18acacc6f82b1241") })
 vim.g.easy_align_ignore_groups = {} -- { 'Comment', 'String' }
+
+-- Toggle word under cursor (true/false, yes/no, ...)
+vim.pack.add({ ghv("iquzart/toggleword.nvim", "b2d0e49e3b33b9d8c15ac008aefc2bc5bbee5925") })
+require("toggleword").setup({ key = "<leader>t" })

@@ -144,7 +144,7 @@ end, "[U]I toggle [D]iagnostic virtual text")
 wk.add({
     { "<leader>g",  group = "[G]it" },
     { "<leader>gb", group = "[G]it [B]lame" },
-    { "<leader>gd", group = "[G]it [D]iffview" },
+    { "<leader>gd", group = "[G]it Code[D]iff" },
     { "<leader>gl", group = "[G]it [L]og" },
 })
 map("n", "<leader>gs", gs.stage_hunk, "[G]it [S]tage hunk")
@@ -159,11 +159,10 @@ map("n", "<leader>gbl", gs.blame_line, "[G]it [B]lame [L]ine")
 map("n", "<leader>gbb", gs.blame, "[G]it [B]lame [B]uffer")
 map("n", "<leader>gg", function() Snacks.lazygit.open() end, "[G]it Lazy[G]it")
 map("n", "<leader>gG", function() Snacks.picker("git_status") end, "[G]it Snacks [G]it status")
-map("n", "<leader>gdd", "<cmd>DiffviewOpen<cr>", "[G]it [D]iffview open")
-map("n", "<leader>gdh", "<cmd>DiffviewFileHistory %<cr>", "[G]it [D]iffview [H]istory for current file")
-map("v", "<leader>gdh", "<cmd>DiffviewFileHistory<cr>", "[G]it [D]iffview [H]istory for selection")
-map("n", "<leader>gdH", "<cmd>DiffviewFileHistory<cr>", "[G]it [D]iffview [H]istory for all files")
-map("n", "<leader>gdc", "<cmd>DiffviewClose<cr>", "[G]it [D]iffview [C]lose")
+map("n", "<leader>gdd", "<cmd>CodeDiff<cr>", "[G]it Code[D]iff open")
+map("n", "<leader>gdh", "<cmd>CodeDiff history %<cr>", "[G]it Code[D]iff [H]istory for current file")
+map("v", "<leader>gdh", "<cmd>CodeDiff history<cr>", "[G]it Code[D]iff [H]istory for selection")
+map("n", "<leader>gdH", "<cmd>CodeDiff history<cr>", "[G]it Code[D]iff [H]istory for all files")
 map("n", "<leader>gll", function() Snacks.picker("git_log") end, "[G]it [L]og")
 map("n", "<leader>glf", function() Snacks.picker("git_log_file") end, "[G]it [L]og current [F]ile")
 map("n", "<leader>gll", function() Snacks.picker("git_log_line") end, "[G]it [L]og current [L]ine")
