@@ -83,13 +83,26 @@ vim.api.nvim_set_hl(0, "StatusLineDimmed", { bg = "#141413", fg = "#636C7C" })
 -- Bufferline
 -- extend_highlight("BufferLineFill", "BufferLineFill", { bg = "#222222" })
 -- extend_highlight("BufferLineSeparator", "BufferLineSeparator", { fg = "#222222" })
--- extend_highlight("BufferLineSeparatorSelected", "BufferLineSeparatorSelected", { fg = "#222222" })
+-- extend_highlight("BufferLineSeparatorSelected", "test change yo", { fg = "#222222" })
 
 -- Git diff
-vim.api.nvim_set_hl(0, "DiffAdd", { bg = "#0f4412" })
+vim.api.nvim_set_hl(0, "DiffAdd", { bg = "#0f3812" })
 vim.api.nvim_set_hl(0, "DiffDelete", { fg = "#962623" })
-vim.api.nvim_set_hl(0, "DiffText", { bg = "#466570" })
 vim.api.nvim_set_hl(0, "DiffChange", { bg = "#25343c" })
+-- Diffview maps DiffText/DiffTextAdd to these per window (hook in plugins.lua)
+vim.api.nvim_set_hl(0, "DiffTextBefore", { bg = "#603333" })
+vim.api.nvim_set_hl(0, "DiffTextAfter", { bg = "#1d602b" })
+
+-- Git gutter signs: unstaged bright, staged dark
+vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = "#73f936" })
+vim.api.nvim_set_hl(0, "GitSignsChange", { fg = "#0598e6" })
+vim.api.nvim_set_hl(0, "GitSignsDelete", { fg = "#ff5252" })
+vim.api.nvim_set_hl(0, "GitSignsStagedAdd", { fg = "#2f5a1a" })
+vim.api.nvim_set_hl(0, "GitSignsStagedChange", { fg = "#1f4a63" })
+vim.api.nvim_set_hl(0, "GitSignsStagedDelete", { fg = "#6a2a2a" })
+-- Without these links, gitsigns falls back to dimmed unstaged colors for these signs
+vim.api.nvim_set_hl(0, "GitSignsStagedChangedelete", { link = "GitSignsStagedChange" })
+vim.api.nvim_set_hl(0, "GitSignsStagedTopdelete", { link = "GitSignsStagedDelete" })
 
 -- Transparent background
 extend_highlight("Normal", "Normal", { bg = "none" })

@@ -11,6 +11,21 @@ vim.pack.add({ ghv("nvim-treesitter/nvim-treesitter", "4916d6592ede8c07973490d93
 
 -- Git diff view
 vim.pack.add({ ghv("sindrets/diffview.nvim", "4516612fe98ff56ae0415a259ff6361a89419b0a") })
+require("diffview").setup({
+    hooks = {
+        -- Neovim underlines the cursor line on diff lines when CursorLine has no fg.
+        -- Highlight only the line number in diff windows to avoid that.
+        diff_buf_win_enter = function(_, _, ctx)
+            vim.opt_local.cursorlineopt = "number"
+            -- Changed text: red in the left (before) window, green in the right (after) window.
+            -- Merge layouts (3-4 windows) keep the default DiffText.
+            local hl = ({ a = "DiffTextBefore", b = "DiffTextAfter" })[ctx.symbol]
+            if hl and ctx.layout_name:match("^diff2") then
+                vim.opt_local.winhighlight:append({ DiffText = hl, DiffTextAdd = hl })
+            end
+        end,
+    },
+})
 
 -- Fzf pickers
 vim.pack.add({ ghv("ibhagwan/fzf-lua", "97376e364f51f1b5ae3efaa3eb2e929430ca8419") })
@@ -83,6 +98,7 @@ require("snacks").setup({
     explorer = {},
     lazygit = {},
     notifier = {},
+    undo = {},
     picker = {
         sources = {
             git_grep = {
@@ -153,7 +169,7 @@ bl.setup({
 vim.pack.add({ ghv("stevearc/conform.nvim", "dca1a190aa85f9065979ef35802fb77131911106") })
 require("conform").setup({
     format_on_save = {
-        timeout_ms = 5000,
+        timeout_ms = 10000,
         lsp_format = "fallback",
     },
     formatters_by_ft = {
@@ -162,11 +178,12 @@ require("conform").setup({
         php = { "prettier" },
         twig = { "prettier" },
         javascript = { "prettier" },
+        typescript = { "prettier" },
         -- https://github.com/stevearc/conform.nvim#formatters
     },
 })
 
--- textwidth follows the project's .prettierrc printWidth
+-- Textwidth opt follows .prettierrc
 require("plugins/prettier-textwidth")
 
 -- Override gq to bypass LSP-hijacked formatexpr

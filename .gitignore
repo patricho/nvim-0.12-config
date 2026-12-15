@@ -5,3 +5,9 @@ state
 data
 config/lazygit
 config/linear
+config/opencode/service.json
+config/homebrew
+config/gh
+config/devvm
+config/com.strapi
+config/opencode
