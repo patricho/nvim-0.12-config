@@ -1,4 +1,5 @@
 local parsers = {
+    "c_sharp",
     "css",
     "go",
     "html",
@@ -6,6 +7,7 @@ local parsers = {
     "json",
     "lua",
     "php",
+    "razor",
     "rust",
     "twig",
     "typescript",
